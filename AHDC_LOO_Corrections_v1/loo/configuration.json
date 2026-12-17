@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "study_name": "Corrected_loo",
+  "run_root": "/path/to/Run_022522",
+  "local_destination": "/path/to/Run_022522/Coatjava_Code_Change_Tests",
+  "work_directory": "Coatjava_Code_Change_Tests/AHDC_LOO_Corrections_v1_loo_work",
+  "repository": "Coatjava_LOO_Validation/coatjava_01c99680f",
+  "source_commit": "01c99680f9a938a1d67b2a70a7ddc27b690c4b30",
+  "input": {
+    "path": "SkimSlopeTests_v1_1/200K/Skim/attempt_001/Skim.hipo",
+    "sha256": "edc6ce0881cb2553e394ab5073648d585f2187b524e13c8db31e88be4a83926c",
+    "events": 4830
+  },
+  "database": {
+    "path": "AllWireTest/SharedBaseline/samples/200K/Shared/StartingCalibration/attempt_001/Starting_10ns.sqlite",
+    "sha256": "16a2fccabf947030d2e534feef23409161bdbdb23a9e359b4cadc6933ce22f8f"
+  },
+  "baseline_table": {
+    "path": "AllWireTest/SharedBaseline/samples/200K/Shared/StartingCalibration/attempt_001/Starting_10ns.tsv",
+    "sha256": "c70b1d30b2893af9f258fb5d0fea46e172c27001393c132afea91835f1f35d95"
+  },
+  "run": 22522,
+  "variation": "rgl_spring2025",
+  "calibration_timezone": "America/New_York",
+  "ahdc_timestamp": "11/04/2026-17:34:19",
+  "other_timestamp": "09/11/2026-10:00:00",
+  "control_events": 4830,
+  "reconstruction_bug_fixes": [
+    "01_fallback_angle_units",
+    "02_helper_chi2_return",
+    "03_axis_azimuth",
+    "04_straggling_units",
+    "05_projection_ownership_id",
+    "06_ordinary_failure_containment",
+    "07_energy_domain"
+  ],
+  "backup_policy": "Read backups only at /path/to/backups/ if explicitly configured; never copy HIPO input to the run root or laptop.",
+  "sample_note": "Use the preserved 4,830-record skim from the first 200,000 events. Rerun reconstruction and rebuild identities from this input without reusing prior event maps or results.",
+  "runtime_subdirectory": "coatjava",
+  "control_zip": "Coatjava_Code_Change_Tests/AHDC_KF_Paths_v1_work/KF_Results.zip",
+  "control_sha256": "11fae9b5ec8e62378a7249bd364ea87f223b9db9d1d34d0ad307cbf511da1175"
+}

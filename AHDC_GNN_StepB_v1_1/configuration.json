@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "study_name": "AHDC_GNN_StepB_v1_1",
+  "run_root": "/path/to/Run_022522",
+  "local_destination": "/path/to/Run_022522/Coatjava_Code_Change_Tests",
+  "work_directory": "Coatjava_Code_Change_Tests/AHDC_GNN_StepB_v1_1_work",
+  "repository": "Coatjava_LOO_Validation/coatjava_01c99680f",
+  "source_commit": "01c99680f9a938a1d67b2a70a7ddc27b690c4b30",
+  "input": {
+    "path": "SkimSlopeTests_v1_1/200K/Skim/attempt_001/Skim.hipo",
+    "sha256": "edc6ce0881cb2553e394ab5073648d585f2187b524e13c8db31e88be4a83926c",
+    "events": 4830
+  },
+  "database": {
+    "path": "AllWireTest/SharedBaseline/samples/200K/Shared/StartingCalibration/attempt_001/Starting_10ns.sqlite",
+    "sha256": "16a2fccabf947030d2e534feef23409161bdbdb23a9e359b4cadc6933ce22f8f"
+  },
+  "baseline_table": {
+    "path": "AllWireTest/SharedBaseline/samples/200K/Shared/StartingCalibration/attempt_001/Starting_10ns.tsv",
+    "sha256": "c70b1d30b2893af9f258fb5d0fea46e172c27001393c132afea91835f1f35d95"
+  },
+  "run": 22522,
+  "variation": "rgl_spring2025",
+  "calibration_timezone": "America/New_York",
+  "ahdc_timestamp": "11/04/2026-17:34:19",
+  "other_timestamp": "09/11/2026-10:00:00",
+  "control_events": 4830,
+  "reconstruction_bug_fixes": [],
+  "backup_policy": "Read backups only at /path/to/backups/ if explicitly configured; never copy HIPO input to the run root or laptop.",
+  "sample_note": "Full skim. Eight independent native layer masks on events with strict parents.",
+  "runtime_subdirectory": "coatjava"
+}

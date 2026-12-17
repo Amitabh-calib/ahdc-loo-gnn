@@ -1,0 +1,31 @@
+--- a/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java
++++ b/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java
+@@ -816,11 +816,8 @@
+ 	    {// r,phi,z coordinate
+ 
+ 	      rf[jj] = Math.sqrt(Math.pow(szPos[jj][0],2)+Math.pow(szPos[jj][1],2));
+-	      pf[jj] = Math.atan(szPos[jj][1]/szPos[jj][0]); //phi angle
+-	      if(szPos[jj][1]>0 && szPos[jj][0]<0) pf[jj] +=PI;
+-	      if(szPos[jj][1]<0 && szPos[jj][0]<0) pf[jj] +=PI;
+-	      if(szPos[jj][1]<0 && szPos[jj][0]>0) pf[jj] +=2*PI;
+-	      if(pf[jj]>2*PI)    pf[jj] -=2*PI;
++	      pf[jj] = Math.atan2(szPos[jj][1], szPos[jj][0]); // phi angle, including axes
++	      if (pf[jj] < 0.0) pf[jj] += 2*PI;
+ 	      zf[jj] = szPos[jj][2];
+ 	      wfi[jj]= 1.0;
+ 	      wzf[jj]= 1.0;
+@@ -914,12 +911,8 @@
+ 		for (jj = 0; jj < npt; jj++) {
+ 			// r,phi,z coordinate
+ 			rf[jj] = Math.sqrt(szPos[jj][0]*szPos[jj][0] + szPos[jj][1]*szPos[jj][1]);
+-			pf[jj] = Math.atan(szPos[jj][1]/szPos[jj][0]); //phi angle
+-
+-			if (szPos[jj][1] > 0 && szPos[jj][0] < 0) pf[jj] += PI;
+-			if (szPos[jj][1] < 0 && szPos[jj][0] < 0) pf[jj] += PI;
+-			if (szPos[jj][1] < 0 && szPos[jj][0] > 0) pf[jj] += 2*PI;
+-			if (pf[jj] > 2*PI) pf[jj] -= 2*PI;
++			pf[jj] = Math.atan2(szPos[jj][1], szPos[jj][0]); // phi angle, including axes
++			if (pf[jj] < 0.0) pf[jj] += 2*PI;
+ 
+ 			zf[jj] = szPos[jj][2];
+ 

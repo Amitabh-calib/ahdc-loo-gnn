@@ -1,0 +1,221 @@
+--- a/reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/Track.java
++++ b/reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/Track.java
+@@ -35,6 +35,65 @@
+ 	private double dEdx    = 0;  ///< deposited energy per path length (adc/mm)
+ 	private double p_drift = 0;  ///< momentum in the drift region (MeV)
+ 	private double path    = 0;  ///< length of the track (mm)
++
++	// Execution status only: this is not a physics-quality decision or a new fit.
++	// 0 = not completed/attempted, 1 = completed, -1 = failed.
++	private int driftFitStatus = 0;
++	private String driftFitFailureReason = "";
++	private int atofProjectionStatus = 0;
++	private String atofProjectionFailureReason = "";
++
++	public int getDriftFitStatus() { return driftFitStatus; }
++	public String getDriftFitFailureReason() { return driftFitFailureReason; }
++	public int getAtofProjectionStatus() { return atofProjectionStatus; }
++	public String getAtofProjectionFailureReason() { return atofProjectionFailureReason; }
++
++	/** Begin one ordinary pass; retain its existing input state and covariance. */
++	public void beginDriftFit() {
++		driftFitStatus = 0;
++		driftFitFailureReason = "";
++		atofProjectionStatus = 0;
++		atofProjectionFailureReason = "";
++		clearAtofProjection();
++	}
++
++	public void completeDriftFit() { driftFitStatus = 1; }
++	public void completeAtofProjection() { atofProjectionStatus = 1; }
++
++	private void clearAtofProjection() {
++		ATOF_S1_stepper = null;
++		ATOF_S2_stepper = null;
++		ATOF_S3_stepper = null;
++		ATOF_region = 0;
++	}
++
++	/** Keep the parent and its hits, but never publish a seed/partial state as a fit. */
++	public void failDriftFit(String reason) {
++		driftFitStatus = -1;
++		driftFitFailureReason = reason;
++		x0 = y0 = z0 = px0 = py0 = pz0 = Double.NaN;
++		chi2 = sum_residuals = path = p_drift = dEdx = Double.NaN;
++		if (errorCovarianceMatrix != null) {
++			errorCovarianceMatrix = errorCovarianceMatrix.copy();
++			for (int row = 0; row < errorCovarianceMatrix.getRowDimension(); row++) {
++				for (int col = 0; col < errorCovarianceMatrix.getColumnDimension(); col++) {
++					errorCovarianceMatrix.setEntry(row, col, Double.NaN);
++				}
++			}
++		}
++		for (Hit hit : candidate.getHits()) {
++			hit.setResidual(Double.NaN);
++			hit.setResidual_LR(Double.NaN);
++		}
++		clearAtofProjection();
++	}
++
++	/** Optional projection failure does not erase a completed drift fit. */
++	public void failAtofProjection(String reason) {
++		atofProjectionStatus = -1;
++		atofProjectionFailureReason = reason;
++		// Preserve earlier, completed surfaces; beginDriftFit already cleared stale ones.
++	}
+ 
+ 	public Track(TrackCandidate candidate) {
+ 		this.candidate = candidate;
+--- a/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KalmanFilter.java
++++ b/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KalmanFilter.java
+@@ -52,8 +52,7 @@
+ 
+ 	public void propagation(ArrayList<Track> tracks, final double magfield, boolean IsMC) {
+ 
+-		try {
+-			counter++;
++		counter++;
+ 
+ 			// Initialization ---------------------------------------------------------------------
+ 			final int         numberOfVariables = 6;
+@@ -63,6 +62,9 @@
+ 
+             // Loop over tracks
+ 			for (Track track : tracks) {
++				track.beginDriftFit();
++				ATOF_hits_predicted.remove(track.get_trackId());
++				try {
+ 			    /// Initialize state vector
+ 			    double x0  = 0.0;
+ 			    double y0  = 0.0;
+@@ -72,6 +74,7 @@
+ 			    double pz0 = track.get_pz();
+ 
+ 			    double[]     y   = new double[]{x0, y0, z0, px0, py0, pz0};
++				requireFiniteState(y, "ordinary input state");
+ 
+ 			    /// Read list of hits
+ 				RadialKFHit beam_hit = track.getBeamlineHit();
+@@ -135,6 +138,7 @@
+ 
+ 				/// Output: position and momentum
+ 			    RealVector x_out = TrackFitter.getStateEstimationVector();
++				requireFiniteState(x_out.toArray(), "ordinary fitted state");
+ 			    track.setPositionAndMomentumVec(x_out.toArray());
+ 				track.setErrorCovarianceMatrix(TrackFitter.getErrorCovarianceMatrix());
+ 
+@@ -144,6 +148,7 @@
+ 				// Forward propagation in AHDC
+ 			    for (Hit hit : AHDC_hits) {
+                     PostFitPropagator.predict(hit, true);
++					requireFiniteState(PostFitPropagator.getStateEstimationVector().toArray(), "AHDC residual propagation");
+ 					hit.setResidual(PostFitPropagator.residual(hit)); // output: residual
+ 					hit.setResidual_LR(PostFitPropagator.residual_LR(hit)); // output: residual LR
+ 			    }
+@@ -163,10 +168,12 @@
+ 			    track.set_chi2(chi2/(AHDC_hits.size()-3));
+ 			    track.set_p_drift(p_drift);
+ 			    track.set_path(s);
++				track.completeDriftFit();
+ 
+ 				/// At the end of the PostFit propagation towards the last layer of the AHDC
+ 				/// we project the track on the ATOF surface without any AI ATOF hit indication 
+ 				if (ATOFdet != null) {
++					try {
+ 					// Projection towards the ATOF surfaces
+ 					// R1 : radius of the lower surface of an ATOF bar
+ 					// R2 : radius of the upper surface of an ATOF bar = lower surface of an ATOF wedge
+@@ -187,6 +194,7 @@
+ 					RadialSurfaceKFHit hitR1 = new RadialSurfaceKFHit(R1);
+ 					PostFitPropagator.predict(hitR1, true);
+ 					Stepper stepperR1 = PostFitPropagator.getStepper();
++					requireFiniteState(stepperR1.y, "ATOF surface S1");
+ 					track.set_ATOF_S1_stepper(stepperR1); // to store : x,y,z, path, p in AHDC::kftrack
+ 					if (Math.abs(stepperR1.r() - R1) < 1.5*stepperR1.h) {
+ 						track.set_ATOF_region(1); // indicate if we reach this surface or not
+@@ -196,6 +204,7 @@
+ 					RadialSurfaceKFHit hitR2 = new RadialSurfaceKFHit(R2);
+ 					PostFitPropagator.predict(hitR2, true);
+ 					Stepper stepperR2 = PostFitPropagator.getStepper();
++					requireFiniteState(stepperR2.y, "ATOF surface S2");
+ 					track.set_ATOF_S2_stepper(stepperR2); // to store : x,y,z, path, p in AHDC::kftrack
+ 					if (Math.abs(stepperR2.r() - R2) < 1.5*stepperR2.h) {
+ 						track.set_ATOF_region(2); // indicate if we reach this surface or not
+@@ -211,16 +220,33 @@
+ 					RadialSurfaceKFHit hitR3 = new RadialSurfaceKFHit(R3);
+ 					PostFitPropagator.predict(hitR3, true);
+ 					Stepper stepperR3 = PostFitPropagator.getStepper();
++					requireFiniteState(stepperR3.y, "ATOF surface S3");
+ 					track.set_ATOF_S3_stepper(stepperR3); // to store : x,y,z, path, p in AHDC::kftrack
+ 					if (Math.abs(stepperR3.r() - R3) < 1.5*stepperR3.h) {
+ 						track.set_ATOF_region(3); // indicate if we reach this surface or not
+ 					}
+ 
++					track.completeAtofProjection();
++					} catch (Exception e) {
++						track.failAtofProjection(e.getClass().getSimpleName() + ": " + e.getMessage());
++						// A previously completed R2 prediction remains valid if only R3 fails.
++						LOGGER.log(Level.FINE, "ATOF projection failed for track " + track.get_trackId(), e);
++					}
+ 				} // end propagation towards ATOF surface
+-			    
++				} catch (Exception e) {
++					track.failDriftFit(e.getClass().getSimpleName() + ": " + e.getMessage());
++					ATOF_hits_predicted.remove(track.get_trackId());
++					LOGGER.log(Level.FINE, "Kalman Filter propagation failed for track " + track.get_trackId(), e);
++				}
+ 			}//end of loop on track candidates
+-		} catch (Exception e) {
+-			LOGGER.log(Level.FINE, "Kalman Filter propagation failed...", e);
++	}
++
++	/** Detect an unavailable numerical state; no replacement fit or quality threshold. */
++	private static void requireFiniteState(double[] state, String phase) {
++		for (int i = 0; i < 6; i++) {
++			if (!Double.isFinite(state[i])) {
++				throw new IllegalStateException(phase + " has non-finite component " + i);
++			}
+ 		}
+ 	}
+ 	public void set_Niter(int Niter) {this.Niter = Niter;}
+--- a/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Banks/RecoBankWriter.java
++++ b/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Banks/RecoBankWriter.java
+@@ -245,6 +245,12 @@
+ 				bank.setFloat("atof_s1_z", row, (float) stepper_s1.y[2]);
+ 				bank.setFloat("atof_s1_path", row, (float) stepper_s1.sTot);
+ 				bank.setFloat("atof_s1_p", row, (float) stepper_s1.p());
++			} else if (track.getDriftFitStatus() < 0 || track.getAtofProjectionStatus() < 0) {
++				bank.setFloat("atof_s1_x", row, Float.NaN);
++				bank.setFloat("atof_s1_y", row, Float.NaN);
++				bank.setFloat("atof_s1_z", row, Float.NaN);
++				bank.setFloat("atof_s1_path", row, Float.NaN);
++				bank.setFloat("atof_s1_p", row, Float.NaN);
+ 			}
+ 			
+ 			// track projection on ATOF surface S2
+@@ -255,6 +261,12 @@
+ 				bank.setFloat("atof_s2_z", row, (float) stepper_s2.y[2]);
+ 				bank.setFloat("atof_s2_path", row, (float) stepper_s2.sTot);
+ 				bank.setFloat("atof_s2_p", row, (float) stepper_s2.p());
++			} else if (track.getDriftFitStatus() < 0 || track.getAtofProjectionStatus() < 0) {
++				bank.setFloat("atof_s2_x", row, Float.NaN);
++				bank.setFloat("atof_s2_y", row, Float.NaN);
++				bank.setFloat("atof_s2_z", row, Float.NaN);
++				bank.setFloat("atof_s2_path", row, Float.NaN);
++				bank.setFloat("atof_s2_p", row, Float.NaN);
+ 			}
+ 			
+ 			// track projection on ATOF surface S3
+@@ -265,6 +277,12 @@
+ 				bank.setFloat("atof_s3_z", row, (float) stepper_s3.y[2]);
+ 				bank.setFloat("atof_s3_path", row, (float) stepper_s3.sTot);
+ 				bank.setFloat("atof_s3_p", row, (float) stepper_s3.p());
++			} else if (track.getDriftFitStatus() < 0 || track.getAtofProjectionStatus() < 0) {
++				bank.setFloat("atof_s3_x", row, Float.NaN);
++				bank.setFloat("atof_s3_y", row, Float.NaN);
++				bank.setFloat("atof_s3_z", row, Float.NaN);
++				bank.setFloat("atof_s3_path", row, Float.NaN);
++				bank.setFloat("atof_s3_p", row, Float.NaN);
+ 			}
+ 			
+ 			bank.setInt("atof_region", row, track.get_ATOF_region());

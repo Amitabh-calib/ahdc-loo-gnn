@@ -12,7 +12,7 @@ Can a track fitted without one detector layer predict the distance to a wire in 
 | Locally corrected tracking | [Step C](AHDC_GNN_StepC_v1_1/driver.py) · [paired comparison](AHDC_GNN_StepC_v1_1/impact.py) · [patch descriptions](AHDC_GNN_StepC_v1_1/fixes/README.md) | What changes after applying local corrections and rebuilding the selection? |
 | Calibration follow-up | [Initial LOO analysis](AHDC_LOO_T2D_v2_1/analysis) · [fit study](AHDC_LOO_FitStudy_v1/study.py) · [corrected study](AHDC_LOO_Corrections_v1) | Can held-out predictions support a time-to-distance fit? |
 
-The [original coatjava extension](https://github.com/Amitabh-calib/coatjava-ahdc-layer-omission/tree/01c99680f9a938a1d67b2a70a7ddc27b690c4b30/reconstruction/alert) supplies the starting point. Native means that pinned checkout, which already contains the layer-omission extension. The corrections are experimental local changes.
+The [coatjava layer-omission extension](https://github.com/Amitabh-calib/coatjava-ahdc-layer-omission/tree/de270692b42f74db6ee0a3bad5de5229840916f2/reconstruction/alert) contains the same reconstruction code as the archived checkout pinned in the study configurations. Native refers to that archived checkout. The corrections are experimental local changes.
 
 ## Reading a comparison
 

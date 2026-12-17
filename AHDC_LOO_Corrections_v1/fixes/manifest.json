@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "base_commit": "01c99680f9a938a1d67b2a70a7ddc27b690c4b30",
+  "fixes": [
+    {
+      "id": "01_fallback_angle_units",
+      "description": "Return existing degree-normalized helix wrapper on every DOCA-selection fallback.",
+      "patch": "patches/01_fallback_angle_units.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java",
+          "before_sha256": "9ba4f3dcb510e4e8c0c0fe8e3c4d2717ef05803099d2ff1fbc0cda24f6a5dcba",
+          "after_sha256": "8b7d6ab70f4eb820c69f7424aa3dae849c31ff1578adf3ad8aca01f97886fe86"
+        }
+      ],
+      "patch_sha256": "13100145a8b048833771499395d23cc4b7a55112c6b17645f1bd819f3762418f"
+    },
+    {
+      "id": "02_helper_chi2_return",
+      "description": "Return the helper chi-square components instead of losing primitive argument assignments; retain caller normalization and DOCA bestChi2.",
+      "patch": "patches/02_helper_chi2_return.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java",
+          "before_sha256": "8b7d6ab70f4eb820c69f7424aa3dae849c31ff1578adf3ad8aca01f97886fe86",
+          "after_sha256": "e7366e0a76524e98eef554aec217842b5faed594bcf003296ff363079a98d4a9"
+        }
+      ],
+      "patch_sha256": "a6b434d96de0724630cff751ccbd2c55c8057e20b548fee5a5f149b7e4e8ac58"
+    },
+    {
+      "id": "03_axis_azimuth",
+      "description": "Use atan2 in both existing Cartesian-to-azimuth conversions, including the negative x axis.",
+      "patch": "patches/03_axis_azimuth.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java",
+          "before_sha256": "e7366e0a76524e98eef554aec217842b5faed594bcf003296ff363079a98d4a9",
+          "after_sha256": "c46bcef1fdfd235a6af3f70b71f24f3e04e590484bc1bcee718c8a5b44d45645"
+        }
+      ],
+      "patch_sha256": "6aa9c9d10c6ae2285b6c24994dbd9c754898946d4c473a303078edc6ab778b04"
+    },
+    {
+      "id": "04_straggling_units",
+      "description": "Remove only the extra factor 1000 from energy-straggling variance; K in GeV and tmax in MeV require one conversion.",
+      "patch": "patches/04_straggling_units.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KFitter.java",
+          "before_sha256": "43b266b2c7f2a6ba5d64f940b63967c18c4c016adb1acbc30bccae5db1a2fc21",
+          "after_sha256": "c8ccede5c92e9545d1c949cdd33bfc22c1e552062c25dbda2bcf7f4987d88510"
+        }
+      ],
+      "patch_sha256": "6008f58f84a3f440bef4784c6d3d28597b49aa28b7625e6e61c677b2d762185b"
+    },
+    {
+      "id": "05_projection_ownership_id",
+      "description": "Allocate one projection object per parent in conventional and MC paths; conventional parent ID comes from AHDC::track.trackid. MC identity/charge logic unchanged.",
+      "patch": "patches/05_projection_ownership_id.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/alert/projections/TrackProjector.java",
+          "before_sha256": "f070f14094f9a282d9297283c9ed3d5847bdfaf073e4eccfd6ae3442fd240ccc",
+          "after_sha256": "091bcf025c24456607b610cc7800c62f12c8be8609ee1045666d052563a563b3"
+        }
+      ],
+      "patch_sha256": "a9334487cc0043020eaec44ddf65e84f059b0b2153b3d9ae0c6c049f6d930a8e"
+    },
+    {
+      "id": "06_ordinary_failure_containment",
+      "description": "Contain failure per ordinary parent; record status/reason, invalidate unavailable numeric outputs, and isolate optional ATOF projection failures from completed drift fits. No replacement/recovery fit.",
+      "patch": "patches/06_ordinary_failure_containment.patch",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/Track.java",
+          "before_sha256": "6368202f85e92722585cddeb40e104fdc6bf0ad5133e4acbd5b1de3072d1a281",
+          "after_sha256": "fc1a7af332483775d46e90dd6f03671c9132ff93043a8054c9c531054491e3c4"
+        },
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KalmanFilter.java",
+          "before_sha256": "21f965b91a48ff64fe5f634aae274e542c55b423b986adc89e5735ba62d71cb4",
+          "after_sha256": "cdf669da4c488659434a2c6a33a31ae30138578729d5d639facf781638c8a7a4"
+        },
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Banks/RecoBankWriter.java",
+          "before_sha256": "18edd8ac5b02c3d4c2dc221ac9e822daea2967982d3722ef675ca1e428f8e87c",
+          "after_sha256": "a3dedc7c7fd51967e82f53c5a8cdeab5896dd177c6404d0099767db3979e6aca"
+        }
+      ],
+      "patch_sha256": "b882f960789a920c93db9b33084fe49f04cfb2df2a0d0ac86bdb7efe2d6ed8a7"
+    },
+    {
+      "id": "07_energy_domain",
+      "patch": "patches/07_energy.patch",
+      "patch_sha256": "377e0b49048b9f8563db79b5c6d20a1a8c5135164b91213b6cd50e3f5ec89289",
+      "files": [
+        {
+          "path": "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RungeKutta4.java",
+          "before_sha256": "6cc6c36f10396e8552aa4400843e5fed1d27dec9ff9f0f28d284c6c1656cf1e4",
+          "after_sha256": "0259b9a4bced4fa0ed6db95825922811ff3af842fb5797fb317e939cfd38c463"
+        }
+      ]
+    }
+  ],
+  "baseline_files": {
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/AHDCCluster/AHDCCluster.java": "b23c1561a776d1951b8157598ff9b50d854709b32a602014b9f87f052f339c04",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/AHDCCluster/AHDCClusterFinder.java": "41696132dc54ec6bb5229c026721b3ab02f78a4f001040cd070031ecb1f39d53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Banks/RecoBankWriter.java": "18edd8ac5b02c3d4c2dc221ac9e822daea2967982d3722ef675ca1e428f8e87c",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/CircleFitPars.java": "124f06eacbcec2e19632eee64ded2373dc6983f7ddbadcbae76a3cbc54df49d6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/CircleFitter.java": "09d312b138501c54779f22423bbadf2d3baa32a14ab39b91a2ec64f269431b08",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/Distance.java": "e79d512985984e8042220ddab5a50e7eac5d9e9d1abaf48ec1eafa2e1edd2bc5",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/DocaCluster/DocaCluster.java": "6b76ec9ff3f096dbd19bc2a36eec9b1bbcbf15602f54a516838ee1f819677f4f",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/DocaCluster/DocaClusterRefiner.java": "7c3c5434ee1eb0e59e52549fd025bb1051b1a6e3423c224cad56bb48cb13840e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java": "9ba4f3dcb510e4e8c0c0fe8e3c4d2717ef05803099d2ff1fbc0cda24f6a5dcba",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitObject.java": "bfb27523af287f050244b371272be0771358be586dfb7f562c18da9ed699a0a4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/Hit.java": "2c257089b21893ba756fdc782a152c2c3ef33d3fc8fef8315504ec342f538a53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/HitReader.java": "7e12460836179ad54eb617996bf7d4f6c22d2f68e81552d18b126468742d136a",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/TrueHit.java": "eeb9f049cfeb2f3745f0e10798dd86357702ff2e25c071c51a1295a9734b402c",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HoughTransform/HoughTransform.java": "a5db6cd1f69c22792ee92706de0c0d2a2fefb8ce83e258739ccc453a231c75d5",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KFHit.java": "588167c94136fa9670b24eebcbf7bf195f2a4f8bfc58def9430fe02d9ff4cf53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KFitter.java": "43b266b2c7f2a6ba5d64f940b63967c18c4c016adb1acbc30bccae5db1a2fc21",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KalmanFilter.java": "21f965b91a48ff64fe5f634aae274e542c55b423b986adc89e5735ba62d71cb4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/LeaveOneLayerOutFitter.java": "09f8b83b879739367e4688a84c110a0e5808f0505d28fa5b2a00039cd71078fd",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/MaterialMap.java": "f0590506f7932a29ad38c9d4b69a3cfc80dbb92d23002526cd1ff77683ab5f78",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/Propagator.java": "b7cd91f11b72065369f6356f3821bcdf2ee574d9cd781655e61bd9f874ca32f2",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RadialKFHit.java": "322fdfa08c689e72de279ee16590b0741414c0d0b3da69013ef5c551d0f979b1",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RadialSurfaceKFHit.java": "fb54f0604227e106b189e8b78fd296b3c2aa1eb6a688da42207a83cdefe3f414",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RungeKutta4.java": "6cc6c36f10396e8552aa4400843e5fed1d27dec9ff9f0f28d284c6c1656cf1e4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/Stepper.java": "6e9e391ddfd0e03c2f302155052346e5238b2bdda3b82c12d1483e1e652febe6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/PreCluster/PreCluster.java": "a917c05c31cf4eaa6f881e3f6c70d9916a4f32cad5ece61885aefaa811f66e61",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/PreCluster/PreClusterFinder.java": "f9368c3b56be127b58c2cee0d4296981894d424349d01bcc3dffa56deecec9db",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/TrackFindingMode.java": "d5eabff01f6cf21816ae858a3c2a8f8d11e9aa2c15aea71d1607916e77821635",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/AIPrediction.java": "e6091fc934a4c71500be76a97192df69fcc69d88f5bf2d344ff3b93ca5e1b38a",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNConstants.java": "d77ff8ff07a1bfbf77294410c5139053dd2eb817052fd6029629dd2fa095cc25",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNGraphBuilder.java": "df7e381807c0ce066984bb63ec958cd48998ca11852d8ff7f93c9c32dccc8e24",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNPrediction.java": "c6ced0ce5f643f6183e15403b5690fdbeae5e00cd04ba861133f319b21edbd5e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/InterCluster.java": "baad19719df7be4a9371852858cc4e4d223d3b9c68b4289d90989bbe5cbee049",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/ModelTrackFinding.java": "2b06c3106c459e36897f5e4373a5f47db87982d4f852a957383978df273235d6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/ModelTrackFindingGNN.java": "76be39c106c1727b9c56273049940a763dd25f94bcef26fa6bd47dfefe5068ff",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/PreClustering.java": "c9c1610381f896b027e32a028412bbc1b663757a4d57a9cec6f28dc264c932b8",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/SeedExtendTrackExtractor.java": "9733b6f31b39bdfd68f1a982c5dd1a72b2bde11f378107a80e5c65fa2aae7a83",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/TrackCandidatesGenerator.java": "f0ce30804a590f0bc64ba49c3f0663a9577d16d165a2e85e546b2876436d1354",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/TrackPrediction.java": "37559d42169ef14d884c74d6e2f3f483e98a764b7b9a6b7131ff37ee84bb6e0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/ModelPostPID.java": "63f56b7ff86b0ed16104fa24efd10e6a05b0cd2f100e4c036638f60690a4ad0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/ModelPrePID.java": "b7e9d734c9e11bc205084d681b3c822c3a4eba2b3023b285b1b7724205f5af41",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/PIDResult.java": "7308b2cfab3a61798ea54f17391cc7066d79fa4cc69b770bf3ce9225f02ca561",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/PrePIDResult.java": "87a82e648959db68e038c6b1289eba5055008d404d1f90d0bcdaf1f3ef35ae8b",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/AtofHitStub.java": "d2a65f276145c894d70e64a246b1a3f759f00aa5da3974568c5a0e9a3bee80b9",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/CandidateType.java": "f1473d1f49074b4fbe30ca2155b75af31f0c6b358e305c3907875bb7442bac4e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/Track.java": "6368202f85e92722585cddeb40e104fdc6bf0ad5133e4acbd5b1de3072d1a281",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/TrackCandidate.java": "2f0ab5132c659fbceb2b6f5a56f9e329906bfba56686400a9b78693f7775e3e4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/AITrackFinder.java": "caac940f4aaa3d200fea230d3360cebe1eb0f790b5b472a97037667cd105cc0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/DistanceTrackFinder.java": "f4817c82b43e7d1e8b8be84d64886a97dd8f6c6326600929e4ca731500dabc78",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/GNNTrackFinder.java": "5dc032a3949c1559598e7469da815bf2911835fa8b02243e9da196fa06ccb401",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/HoughTrackFinder.java": "d0a8c5f869512fbb8df07a67e81d929014adb8bd24f13ef1cb6b5bdc1fb90e84",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/TrackFinder.java": "0e5511fb85be64b0efe0472e7096d483603bfa6bf763469b2ebe6429415ed5a7",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/TrackFinderResult.java": "ae9aab300ab46e7db6b1e372321b57a36d94bda5988eb81fdd8e1a952cfddff0",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackMatchingAI/ModelTrackMatching.java": "3e943df87b6b3259fafd802948a07a1840a03823068ed299c5623342748c6fe1",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/banks/RecoBankWriter.java": "9a79d3ee7b96290748ca09e71a062a8fce694e7552b1a8e2f36613d7487827f7",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/projections/TrackProjection.java": "d09f0a0d6072ea1ae3f5158a2bce447ae1e6a51ac09a07fdfe4a86dcd78083b0",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/projections/TrackProjector.java": "f070f14094f9a282d9297283c9ed3d5847bdfaf073e4eccfd6ae3442fd240ccc",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/banks/RecoBankWriter.java": "32c44cc847ed10618309d2edc8d8fa61882f04086f61dc3e18cf9f47a7f45874",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/cluster/ATOFCluster.java": "3b6c85ca23d89eb853db837ca1d8fd5c22531447d13a1d3c736602aa56334d94",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/cluster/ClusterFinder.java": "e678aad5482fb4ba6af2f291294701a08fe99a2f4b0adc66b53a58cb62efeef8",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/constants/Parameters.java": "9fefca9b71872daa536059b0782b8d28b030ec7909146ad3569780b00ab24ec3",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/ATOFHit.java": "1d18411bafc1b1814d3fb68cbf10a442e1cebc7be93ab96bbccba43e81875adc",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/BarHit.java": "e2ea9cd33016f17972eaa9065d2059a6420918b8d40d4807701bec62bb930e2d",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/HitFinder.java": "940e3c5a0b9d2abf35e4d0d5fd6d96222b673f88a79d12143d8b162dcbb4f8a7",
+    "reconstruction/alert/src/main/java/org/jlab/service/ahdc/AHDCEngine.java": "17d90049a9bdb3e8041a043eb6f1a2c340e075ffb7c58e80ba88a1a48ab2e028",
+    "reconstruction/alert/src/main/java/org/jlab/service/alert/ALERTEngine.java": "fe82001de3f27e8f5088193d16a367be3cb8dd6cf18424ad1b181ae3aee0bdc0",
+    "reconstruction/alert/src/main/java/org/jlab/service/atof/ATOFEngine.java": "b4eb8fa4dfbb635381736968241641a1983a00a7c2fc6ff52ccf1fc79b584071",
+    "etc/bankdefs/hipo4/alert.json": "5c368b66231aa4e0b204a2f43e0ea6d32cc4da359bb5f4a6fea00cb229345038"
+  },
+  "corrected_files": {
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/AHDCCluster/AHDCCluster.java": "b23c1561a776d1951b8157598ff9b50d854709b32a602014b9f87f052f339c04",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/AHDCCluster/AHDCClusterFinder.java": "41696132dc54ec6bb5229c026721b3ab02f78a4f001040cd070031ecb1f39d53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Banks/RecoBankWriter.java": "a3dedc7c7fd51967e82f53c5a8cdeab5896dd177c6404d0099767db3979e6aca",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/CircleFitPars.java": "124f06eacbcec2e19632eee64ded2373dc6983f7ddbadcbae76a3cbc54df49d6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/CircleFitter.java": "09d312b138501c54779f22423bbadf2d3baa32a14ab39b91a2ec64f269431b08",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Distance/Distance.java": "e79d512985984e8042220ddab5a50e7eac5d9e9d1abaf48ec1eafa2e1edd2bc5",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/DocaCluster/DocaCluster.java": "6b76ec9ff3f096dbd19bc2a36eec9b1bbcbf15602f54a516838ee1f819677f4f",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/DocaCluster/DocaClusterRefiner.java": "7c3c5434ee1eb0e59e52549fd025bb1051b1a6e3423c224cad56bb48cb13840e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java": "c46bcef1fdfd235a6af3f70b71f24f3e04e590484bc1bcee718c8a5b44d45645",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitObject.java": "bfb27523af287f050244b371272be0771358be586dfb7f562c18da9ed699a0a4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/Hit.java": "2c257089b21893ba756fdc782a152c2c3ef33d3fc8fef8315504ec342f538a53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/HitReader.java": "7e12460836179ad54eb617996bf7d4f6c22d2f68e81552d18b126468742d136a",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/Hit/TrueHit.java": "eeb9f049cfeb2f3745f0e10798dd86357702ff2e25c071c51a1295a9734b402c",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HoughTransform/HoughTransform.java": "a5db6cd1f69c22792ee92706de0c0d2a2fefb8ce83e258739ccc453a231c75d5",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KFHit.java": "588167c94136fa9670b24eebcbf7bf195f2a4f8bfc58def9430fe02d9ff4cf53",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KFitter.java": "c8ccede5c92e9545d1c949cdd33bfc22c1e552062c25dbda2bcf7f4987d88510",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/KalmanFilter.java": "cdf669da4c488659434a2c6a33a31ae30138578729d5d639facf781638c8a7a4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/LeaveOneLayerOutFitter.java": "09f8b83b879739367e4688a84c110a0e5808f0505d28fa5b2a00039cd71078fd",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/MaterialMap.java": "f0590506f7932a29ad38c9d4b69a3cfc80dbb92d23002526cd1ff77683ab5f78",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/Propagator.java": "b7cd91f11b72065369f6356f3821bcdf2ee574d9cd781655e61bd9f874ca32f2",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RadialKFHit.java": "322fdfa08c689e72de279ee16590b0741414c0d0b3da69013ef5c551d0f979b1",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RadialSurfaceKFHit.java": "fb54f0604227e106b189e8b78fd296b3c2aa1eb6a688da42207a83cdefe3f414",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/RungeKutta4.java": "0259b9a4bced4fa0ed6db95825922811ff3af842fb5797fb317e939cfd38c463",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/KalmanFilter/Stepper.java": "6e9e391ddfd0e03c2f302155052346e5238b2bdda3b82c12d1483e1e652febe6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/PreCluster/PreCluster.java": "a917c05c31cf4eaa6f881e3f6c70d9916a4f32cad5ece61885aefaa811f66e61",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/PreCluster/PreClusterFinder.java": "f9368c3b56be127b58c2cee0d4296981894d424349d01bcc3dffa56deecec9db",
+    "reconstruction/alert/src/main/java/org/jlab/rec/ahdc/TrackFindingMode.java": "d5eabff01f6cf21816ae858a3c2a8f8d11e9aa2c15aea71d1607916e77821635",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/AIPrediction.java": "e6091fc934a4c71500be76a97192df69fcc69d88f5bf2d344ff3b93ca5e1b38a",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNConstants.java": "d77ff8ff07a1bfbf77294410c5139053dd2eb817052fd6029629dd2fa095cc25",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNGraphBuilder.java": "df7e381807c0ce066984bb63ec958cd48998ca11852d8ff7f93c9c32dccc8e24",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/GNNPrediction.java": "c6ced0ce5f643f6183e15403b5690fdbeae5e00cd04ba861133f319b21edbd5e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/InterCluster.java": "baad19719df7be4a9371852858cc4e4d223d3b9c68b4289d90989bbe5cbee049",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/ModelTrackFinding.java": "2b06c3106c459e36897f5e4373a5f47db87982d4f852a957383978df273235d6",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/ModelTrackFindingGNN.java": "76be39c106c1727b9c56273049940a763dd25f94bcef26fa6bd47dfefe5068ff",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/PreClustering.java": "c9c1610381f896b027e32a028412bbc1b663757a4d57a9cec6f28dc264c932b8",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/SeedExtendTrackExtractor.java": "9733b6f31b39bdfd68f1a982c5dd1a72b2bde11f378107a80e5c65fa2aae7a83",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/TrackCandidatesGenerator.java": "f0ce30804a590f0bc64ba49c3f0663a9577d16d165a2e85e546b2876436d1354",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AI/TrackPrediction.java": "37559d42169ef14d884c74d6e2f3f483e98a764b7b9a6b7131ff37ee84bb6e0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/ModelPostPID.java": "63f56b7ff86b0ed16104fa24efd10e6a05b0cd2f100e4c036638f60690a4ad0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/ModelPrePID.java": "b7e9d734c9e11bc205084d681b3c822c3a4eba2b3023b285b1b7724205f5af41",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/PIDResult.java": "7308b2cfab3a61798ea54f17391cc7066d79fa4cc69b770bf3ce9225f02ca561",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/AIPID/PrePIDResult.java": "87a82e648959db68e038c6b1289eba5055008d404d1f90d0bcdaf1f3ef35ae8b",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/AtofHitStub.java": "d2a65f276145c894d70e64a246b1a3f759f00aa5da3974568c5a0e9a3bee80b9",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/CandidateType.java": "f1473d1f49074b4fbe30ca2155b75af31f0c6b358e305c3907875bb7442bac4e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/Track.java": "fc1a7af332483775d46e90dd6f03671c9132ff93043a8054c9c531054491e3c4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/Track/TrackCandidate.java": "2f0ab5132c659fbceb2b6f5a56f9e329906bfba56686400a9b78693f7775e3e4",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/AITrackFinder.java": "caac940f4aaa3d200fea230d3360cebe1eb0f790b5b472a97037667cd105cc0e",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/DistanceTrackFinder.java": "f4817c82b43e7d1e8b8be84d64886a97dd8f6c6326600929e4ca731500dabc78",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/GNNTrackFinder.java": "5dc032a3949c1559598e7469da815bf2911835fa8b02243e9da196fa06ccb401",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/HoughTrackFinder.java": "d0a8c5f869512fbb8df07a67e81d929014adb8bd24f13ef1cb6b5bdc1fb90e84",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/TrackFinder.java": "0e5511fb85be64b0efe0472e7096d483603bfa6bf763469b2ebe6429415ed5a7",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackFinding/TrackFinderResult.java": "ae9aab300ab46e7db6b1e372321b57a36d94bda5988eb81fdd8e1a952cfddff0",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/TrackMatchingAI/ModelTrackMatching.java": "3e943df87b6b3259fafd802948a07a1840a03823068ed299c5623342748c6fe1",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/banks/RecoBankWriter.java": "9a79d3ee7b96290748ca09e71a062a8fce694e7552b1a8e2f36613d7487827f7",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/projections/TrackProjection.java": "d09f0a0d6072ea1ae3f5158a2bce447ae1e6a51ac09a07fdfe4a86dcd78083b0",
+    "reconstruction/alert/src/main/java/org/jlab/rec/alert/projections/TrackProjector.java": "091bcf025c24456607b610cc7800c62f12c8be8609ee1045666d052563a563b3",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/banks/RecoBankWriter.java": "32c44cc847ed10618309d2edc8d8fa61882f04086f61dc3e18cf9f47a7f45874",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/cluster/ATOFCluster.java": "3b6c85ca23d89eb853db837ca1d8fd5c22531447d13a1d3c736602aa56334d94",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/cluster/ClusterFinder.java": "e678aad5482fb4ba6af2f291294701a08fe99a2f4b0adc66b53a58cb62efeef8",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/constants/Parameters.java": "9fefca9b71872daa536059b0782b8d28b030ec7909146ad3569780b00ab24ec3",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/ATOFHit.java": "1d18411bafc1b1814d3fb68cbf10a442e1cebc7be93ab96bbccba43e81875adc",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/BarHit.java": "e2ea9cd33016f17972eaa9065d2059a6420918b8d40d4807701bec62bb930e2d",
+    "reconstruction/alert/src/main/java/org/jlab/rec/atof/hit/HitFinder.java": "940e3c5a0b9d2abf35e4d0d5fd6d96222b673f88a79d12143d8b162dcbb4f8a7",
+    "reconstruction/alert/src/main/java/org/jlab/service/ahdc/AHDCEngine.java": "17d90049a9bdb3e8041a043eb6f1a2c340e075ffb7c58e80ba88a1a48ab2e028",
+    "reconstruction/alert/src/main/java/org/jlab/service/alert/ALERTEngine.java": "fe82001de3f27e8f5088193d16a367be3cb8dd6cf18424ad1b181ae3aee0bdc0",
+    "reconstruction/alert/src/main/java/org/jlab/service/atof/ATOFEngine.java": "b4eb8fa4dfbb635381736968241641a1983a00a7c2fc6ff52ccf1fc79b584071",
+    "etc/bankdefs/hipo4/alert.json": "5c368b66231aa4e0b204a2f43e0ea6d32cc4da359bb5f4a6fea00cb229345038"
+  },
+  "status_contract": {
+    "drift": {
+      "0": "not completed/attempted",
+      "1": "completed execution with finite six-component fitted state; not a physics-quality certificate",
+      "-1": "failure; unavailable state, covariance and residuals become NaN"
+    },
+    "atof_projection": {
+      "0": "not attempted",
+      "1": "completed surface projection; use existing region field to assess surfaces reached",
+      "-1": "projection failed; earlier finite completed surfaces and R2 prediction are preserved, missing outputs are NaN"
+    },
+    "hipo_schema": "unchanged; detailed status/reason exported by observation instrumentation"
+  },
+  "combined_patch": {
+    "path": "combined.patch",
+    "sha256": "6c1dc051a61b8ef81eff0ffff9b6de77f2cf1c8d68dde43dd6c27986e46a16e7"
+  },
+  "source_contract_note": "66 Java source files and one unchanged HIPO schema; seven existing Java files differ including RungeKutta4."
+}

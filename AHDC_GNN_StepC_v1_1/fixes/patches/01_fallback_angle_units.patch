@@ -1,0 +1,53 @@
+--- a/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java
++++ b/reconstruction/alert/src/main/java/org/jlab/rec/ahdc/HelixFit/HelixFitJava.java
+@@ -1093,13 +1093,13 @@
+ 
+ 	  public HelixFitObject helix_fit_with_doca_selection(List<DocaCluster> docaClusters,
+ 														int fit_track_to_beamline) {
+-		return helix_fit_with_doca_selection(docaClusters, fit_track_to_beamline, false);
++		return helix_fit_with_doca_selection(docaClusters, fit_track_to_beamline, true);
+ 	}
+ 
+ 	/**
+-	 * The diagnostic fitter opts into degree-normalized fallback angles, as
+-	 * required by HelixFitObject's momentum getters. The existing two-argument
+-	 * entry point keeps its historical fallback behavior for ordinary tracking.
++	 * All returned angles use degrees, as required by HelixFitObject's momentum
++	 * getters. The boolean parameter is retained for source compatibility;
++	 * fallback units are now consistent for both entry points.
+ 	 */
+ 	public HelixFitObject helix_fit_with_doca_selection(List<DocaCluster> docaClusters,
+ 			int fit_track_to_beamline, boolean normalizeFallbackAngles) {
+@@ -1128,9 +1128,7 @@
+ 				szPos[i][1] = dc.get_Y();
+ 				szPos[i][2] = dc.get_Z();
+ 			}
+-			return normalizeFallbackAngles
+-					? HelixFitWeighted(n, szPos, null, fit_track_to_beamline)
+-					: helix_fit_weighted(n, szPos, null, fit_track_to_beamline);
++			return HelixFitWeighted(n, szPos, null, fit_track_to_beamline);
+ 		}
+ 
+ 		// sort layers to get inner/outer and in-between
+@@ -1152,9 +1150,7 @@
+ 				szPos[i][1] = dc.get_Y();
+ 				szPos[i][2] = dc.get_Z();
+ 			}
+-			return normalizeFallbackAngles
+-					? HelixFitWeighted(n, szPos, null, fit_track_to_beamline)
+-					: helix_fit_weighted(n, szPos, null, fit_track_to_beamline);
++			return HelixFitWeighted(n, szPos, null, fit_track_to_beamline);
+ 		}
+ 
+ 		// ---------------------- scan all (inner, outer) combinations ----------------------
+@@ -1257,9 +1253,7 @@
+ 				szPos[i][1] = dc.get_Y();
+ 				szPos[i][2] = dc.get_Z();
+ 			}
+-			return normalizeFallbackAngles
+-					? HelixFitWeighted(n, szPos, null, fit_track_to_beamline)
+-					: helix_fit_weighted(n, szPos, null, fit_track_to_beamline);
++			return HelixFitWeighted(n, szPos, null, fit_track_to_beamline);
+ 		}
+ 
+ 		// ----------------------  4 points from best combination，then use original helix_fit ----------------------
